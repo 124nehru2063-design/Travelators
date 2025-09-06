@@ -39,16 +39,16 @@ export function UserAuthForm({ className, mode, ...props }: UserAuthFormProps) {
                     {mode === 'signup' && (
                          <div className="grid gap-2">
                             <Label htmlFor="name">Full Name</Label>
-                            <Input id="name" placeholder="Jane Doe" type="text" disabled={isLoading} />
+                            <Input id="name" placeholder="Jane Doe" type="text" disabled={isLoading} defaultValue="Jane Doe" />
                         </div>
                     )}
                     <div className="grid gap-2">
                         <Label htmlFor="email">Email</Label>
-                        <Input id="email" placeholder="name@example.com" type="email" autoCapitalize="none" autoComplete="email" autoCorrect="off" disabled={isLoading} />
+                        <Input id="email" placeholder="name@example.com" type="email" autoCapitalize="none" autoComplete="email" autoCorrect="off" disabled={isLoading} defaultValue="jane.doe@example.com" />
                     </div>
                      <div className="grid gap-2">
                         <Label htmlFor="password">Password</Label>
-                        <Input id="password" type="password" disabled={isLoading} />
+                        <Input id="password" type="password" disabled={isLoading} defaultValue="password123" />
                     </div>
                     <Button disabled={isLoading}>
                         {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
