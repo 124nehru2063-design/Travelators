@@ -1,3 +1,5 @@
+'use client';
+
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu, User, Settings, LogOut, Search } from "lucide-react";
@@ -7,8 +9,15 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { AppSidebarNav } from "./app-sidebar-nav";
 import { ThemeToggle } from "./theme-toggle";
+import { useEffect, useState } from "react";
 
 export function AppHeader() {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     return (
         <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 sticky top-0 z-30">
             <div className="md:hidden">
@@ -37,7 +46,7 @@ export function AppHeader() {
                 <div className="ml-auto flex-1 sm:flex-initial">
                     {/* Future search bar location */}
                 </div>
-                <ThemeToggle />
+                {isClient && <ThemeToggle />}
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                          <Button variant="ghost" className="relative h-10 w-10 rounded-full">
