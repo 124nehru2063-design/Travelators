@@ -7,6 +7,7 @@ import { Icons } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
     mode: 'login' | 'signup';
@@ -16,6 +17,7 @@ export function UserAuthForm({ className, mode, ...props }: UserAuthFormProps) {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isGoogleLoading, setIsGoogleLoading] = useState<boolean>(false);
     const [isClient, setIsClient] = useState(false);
+    const router = useRouter();
 
     useEffect(() => {
         setIsClient(true);
@@ -25,7 +27,11 @@ export function UserAuthForm({ className, mode, ...props }: UserAuthFormProps) {
     async function onSubmit(event: React.SyntheticEvent) {
         event.preventDefault();
         setIsLoading(true);
-        setTimeout(() => setIsLoading(false), 2000); // Simulate API call
+        // Simulate API call then redirect
+        setTimeout(() => {
+            setIsLoading(false);
+            router.push('/dashboard');
+        }, 1000);
     }
     
     if (!isClient) {
@@ -68,7 +74,10 @@ export function UserAuthForm({ className, mode, ...props }: UserAuthFormProps) {
             </div>
             <Button variant="outline" type="button" disabled={isLoading || isGoogleLoading} onClick={() => {
                 setIsGoogleLoading(true);
-                setTimeout(() => setIsGoogleLoading(false), 2000);
+                 setTimeout(() => {
+                    setIsGoogleLoading(false);
+                    router.push('/dashboard');
+                }, 1000);
             }}>
                 {isGoogleLoading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
