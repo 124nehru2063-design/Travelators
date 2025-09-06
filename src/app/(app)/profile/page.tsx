@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { Bell, Bike, Bus, Car, Save, User, Walk } from "lucide-react";
+import { Bell, Bike, Bus, Car, Footprints, Save, User } from "lucide-react";
 
 
 export default function ProfilePage() {
@@ -80,7 +80,7 @@ export default function ProfilePage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div className="flex items-center justify-between rounded-lg border p-4">
-                        <Label className="flex items-center gap-2"><Walk /> Walking</Label>
+                        <Label className="flex items-center gap-2"><Footprints /> Walking</Label>
                         <Switch defaultChecked />
                     </div>
                     <div className="flex items-center justify-between rounded-lg border p-4">
