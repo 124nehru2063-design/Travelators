@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,12 @@ const travelators = [
 export function TravelatorStatus() {
     const [rerouteDialogOpen, setRerouteDialogOpen] = useState(false);
     const [selectedTravelator, setSelectedTravelator] = useState('');
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
 
     const handleRerouteClick = (name: string) => {
         setSelectedTravelator(name);
@@ -32,6 +38,10 @@ export function TravelatorStatus() {
         }
     };
     
+    if (!isClient) {
+        return null;
+    }
+
     return (
         <>
             <Card className="h-full">
